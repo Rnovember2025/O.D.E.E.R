@@ -35,7 +35,7 @@ pico_sdk_init()
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable(ODEER_Final ODEER_Final.c I2C_To_ESP32.c HotspotDetection.c Thermal_Camera_Main.c MI48xx.c)
+add_executable(ODEER_Final ODEER_Final.c I2C_To_ESP32.c HotspotDetection.c Thermal_Camera_Main.c MI48xx.c Transform.c)
 
 pico_set_program_name(ODEER_Final "ODEER_Final")
 pico_set_program_version(ODEER_Final "0.1")

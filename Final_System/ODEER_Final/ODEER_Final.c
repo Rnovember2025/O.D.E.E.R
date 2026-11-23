@@ -4,7 +4,7 @@
 #include "Thermal_Camera_Main.h"
 #include "MI48xx.h"
 #include "I2C_To_ESP32.h"
-
+#include "Transform.h"
 
 int main()
 {
@@ -23,15 +23,25 @@ int main()
     while (true) {
         Frame *frame_ptr = (Frame *)multicore_fifo_pop_blocking();
 
-        printf("Got Frame Pointer: %d\n", (int)frame_ptr);
+        // //print the whole frame to the console
+        // for (int i = 0; i < 62; i++) {
+        //     for (int j = 0; j < 80; j++) {
+        //         uint16_t temp = (*frame_ptr)[i][j];
+        //         printf("%d ", temp);
+        //     }
+        //     printf("\n");
+        // }
+        // printf("\n\n");
 
         gpio_put(ON_BOARD_LED, 1);
 
         Detect_Hotspot(frame_ptr, &hotspot_location);
 
+        Transform(&hotspot_location);
+
         success = Write_ESP32(&hotspot_location);
 
-        printf("Hotspot Location: Row: %d, Column: %d\n\n", hotspot_location.row, hotspot_location.column);
+        printf("%d, %d, %d\n\n", hotspot_location.row, hotspot_location.column, success);
 
         gpio_put(ON_BOARD_LED, 0);
     }
