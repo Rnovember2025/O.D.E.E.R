@@ -12,8 +12,9 @@ void Start_SPI(void) {
     gpio_set_function(PIN_MOSI, GPIO_FUNC_SPI);
     
     // Chip select is active-low, initialise it to a driven-high state
-    gpio_set_dir(PIN_CS, GPIO_OUT);
-    gpio_put(PIN_CS, 1);
+    gpio_init(PIN_CS_2);
+    gpio_set_dir(PIN_CS_2, GPIO_OUT);
+    gpio_put(PIN_CS_2, 1);
 
     //The MI48xx uses 16 bit words and Mode 0.
     spi_set_format(SPI_PORT, 16, SPI_CPOL_0, SPI_CPHA_0, SPI_MSB_FIRST);
@@ -48,33 +49,14 @@ void Reset_Camera(void) {
     sleep_ms(10);
 }
 
-void SPI_Read(uint8_t include_header, uint16_t frame[62][80]) {
+void SPI_Read(uint8_t include_header, uint16_t frame[]) {
     //read the thermal camera data over SPI. The pointer passed is a two dimensional array of 80x62 16-bit values. 
     //The include_header parameter is a boolean that indicates whether to include the 16-bit header in the data read.
-    uint16_t length;
-    uint8_t settings = I2C_Read(FRAME_MODE);
-    if (include_header) {
-        settings = settings & ~NO_HEADER;
-        length = 5040;
-    } else {
-        settings = settings | NO_HEADER;
-        length = 4960;
-    }
-    I2C_Write(FRAME_MODE, settings);
+    uint16_t length = include_header ? 5040 : 4960;
 
-    uint16_t temp_frame[length];
-
-    gpio_put(PIN_CS, 0);
-    spi_read16_blocking(SPI_PORT, REP_TX_DATA, temp_frame, length);
-    gpio_put(PIN_CS, 1);
-
-    //reorganize the data into a 2D array of 80x62 values
-    for (int i = 0; i < 62; i++) {
-        for (int j = 0; j < 80; j++) {
-            frame[i][j] = temp_frame[i * 80 + j];
-        }
-    }
-
+    gpio_put(PIN_CS_2, 0);
+    spi_read16_blocking(SPI_PORT, REP_TX_DATA, frame, length);
+    gpio_put(PIN_CS_2, 1);
 }
 
 void I2C_Write(uint8_t register_addr, uint8_t data) {

@@ -4,8 +4,8 @@
 #include "MI48xx.h"
 #include "pico/time.h"
 #include "pico/multicore.h"
+#include "hardware/sync.h"
 
 void thermal_camera_main(void);
 
-typedef uint16_t Frame[62][80];
 #endif

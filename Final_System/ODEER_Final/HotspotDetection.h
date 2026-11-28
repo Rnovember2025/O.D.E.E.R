@@ -2,13 +2,14 @@
 #define HotspotDetection_h
 #define TARGET_K 3050
 
-#include "Thermal_Camera_Main.h"
+#include <stdint.h> 
 
 typedef struct {
-    uint16_t row;     
-    uint16_t column; 
+    uint8_t row;     
+    uint8_t column; 
 } Coordinate;
 
-void Detect_Hotspot(Frame *frame, Coordinate *hotspot_location);
+//void Detect_Hotspot(uint16_t frame[], Coordinate *hotspot_location);
+void Detect_Hotspot_Average(uint16_t *frame_ptr, Coordinate *hotspot_location);
 
 #endif

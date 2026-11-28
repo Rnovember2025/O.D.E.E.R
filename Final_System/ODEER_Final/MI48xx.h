@@ -7,9 +7,10 @@
 
 // SPI Defines
 #define SPI_PORT spi0
-#define SPI_SPEED 10000*1000 //10 MHz
+#define SPI_SPEED 12500000 //12.5 MHz
 #define PIN_MISO 4
 #define PIN_CS   5
+#define PIN_CS_2 15
 #define PIN_SCK  2
 #define PIN_MOSI 3
 #define REP_TX_DATA 0x0000
@@ -75,7 +76,7 @@ void Start_SPI(void);
 void Start_I2C(void);
 void Setup_GPIO(void);
 void Reset_Camera(void);
-void SPI_Read(uint8_t include_header, uint16_t frame[62][80]);
+void SPI_Read(uint8_t include_header, uint16_t frame[]);
 void I2C_Write(uint8_t register_addr, uint8_t data);
 uint8_t I2C_Read(uint8_t register_addr);
 

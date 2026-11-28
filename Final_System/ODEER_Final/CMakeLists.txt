@@ -53,6 +53,7 @@ target_link_libraries(ODEER_Final
         pico_stdlib
         hardware_i2c
         hardware_spi
+        hardware_sync
         pico_multicore)
 
 # Add the standard include files to the build

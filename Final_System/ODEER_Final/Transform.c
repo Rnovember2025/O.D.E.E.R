@@ -1,11 +1,10 @@
 #include "Transform.h"
-#include <math.h>
 
 void Transform(Coordinate *hotspot_location) {
-    int pos_x = 0;
-    int pos_y = 0;
-    pos_x = 435 + round(((589-435)/80)*(hotspot_location->row));
-    pos_y = 452 + round(((572-452)/62)*(hotspot_location->column));
+    uint16_t pos_x = 0;
+    uint16_t pos_y = 0;
+    pos_x = start1 + (uint16_t)roundf(((589.0f - 435.0f) / 62.0f) * hotspot_location->row);
+    pos_y = start2 + (uint16_t)roundf(((572.0f - 452.0f) / 80.0f) * hotspot_location->column);
     hotspot_location->row = pos_x;
     hotspot_location->column = pos_y;
 }
