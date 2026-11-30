@@ -45,27 +45,27 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   ALLOC
  20 .stack_dummy  00000800  20041000  20041000  0000b000  2**5
                   ALLOC, READONLY
- 21 .debug_info   00035e8a  00000000  00000000  0000ad08  2**0
+ 21 .debug_info   0003615a  00000000  00000000  0000ad08  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 22 .debug_abbrev 0000a078  00000000  00000000  00040b92  2**0
+ 22 .debug_abbrev 0000a0a3  00000000  00000000  00040e62  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 23 .debug_loclists 00016a6c  00000000  00000000  0004ac0a  2**0
+ 23 .debug_loclists 00016ade  00000000  00000000  0004af05  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 24 .debug_aranges 00001d88  00000000  00000000  00061678  2**3
+ 24 .debug_aranges 00001d98  00000000  00000000  000619e8  2**3
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 25 .debug_rnglists 00001fba  00000000  00000000  00063400  2**0
+ 25 .debug_rnglists 00001fc7  00000000  00000000  00063780  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 26 .debug_line   00021b87  00000000  00000000  000653ba  2**0
+ 26 .debug_line   00021c79  00000000  00000000  00065747  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 27 .debug_str    0000a470  00000000  00000000  00086f41  2**0
+ 27 .debug_str    0000a4db  00000000  00000000  000873c0  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 28 .comment      00000045  00000000  00000000  000913b1  2**0
+ 28 .comment      00000045  00000000  00000000  0009189b  2**0
                   CONTENTS, READONLY
- 29 .ARM.attributes 0000002a  00000000  00000000  000913f6  2**0
+ 29 .ARM.attributes 0000002a  00000000  00000000  000918e0  2**0
                   CONTENTS, READONLY
- 30 .debug_frame  00004158  00000000  00000000  00091420  2**2
+ 30 .debug_frame  00004194  00000000  00000000  0009190c  2**2
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 31 .debug_line_str 0000036b  00000000  00000000  00095578  2**0
+ 31 .debug_line_str 0000036b  00000000  00000000  00095aa0  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
 
 /home/wizard/Documents/ECEN361_github/O.D.E.E.R/Final_System/ODEER_Final/build/ODEER_Final.elf:     file format elf32-littlearm
@@ -749,7 +749,7 @@ Disassembly of section .text:
 1000066e:	61a5      	str	r5, [r4, #24]
 10000670:	2100      	movs	r1, #0
 10000672:	4805      	ldr	r0, [pc, #20]	@ (10000688 <SPI_Read+0x2c>)
-10000674:	f006 fd8c 	bl	10007190 <__spi_read16_blocking_veneer>
+10000674:	f006 fd2c 	bl	100070d0 <__spi_read16_blocking_veneer>
 10000678:	6165      	str	r5, [r4, #20]
 1000067a:	bd70      	pop	{r4, r5, r6, pc}
 1000067c:	239b      	movs	r3, #155	@ 0x9b
@@ -3522,7 +3522,7 @@ Disassembly of section .text:
 10001d76:	2800      	cmp	r0, #0
 10001d78:	d000      	beq.n	10001d7c <divmod_s32s32_core+0x24>
 10001d7a:	43c8      	mvns	r0, r1
-10001d7c:	f005 f9d8 	bl	10007130 <____aeabi_idiv0_veneer>
+10001d7c:	f005 f9b0 	bl	100070e0 <____aeabi_idiv0_veneer>
 10001d80:	2100      	movs	r1, #0
 10001d82:	bd04      	pop	{r2, pc}
 
@@ -3562,7 +3562,7 @@ Disassembly of section .text:
 10001dc0:	d001      	beq.n	10001dc6 <divmod_u32u32_core+0x1e>
 10001dc2:	2000      	movs	r0, #0
 10001dc4:	43c0      	mvns	r0, r0
-10001dc6:	f005 f9b3 	bl	10007130 <____aeabi_idiv0_veneer>
+10001dc6:	f005 f98b 	bl	100070e0 <____aeabi_idiv0_veneer>
 10001dca:	2100      	movs	r1, #0
 10001dcc:	bd04      	pop	{r2, pc}
 10001dce:	46c0      	nop			@ (mov r8, r8)
@@ -3675,7 +3675,7 @@ Disassembly of section .text:
 10001e8a:	43c0      	mvns	r0, r0
 10001e8c:	0841      	lsrs	r1, r0, #1
 10001e8e:	b500      	push	{lr}
-10001e90:	f005 f946 	bl	10007120 <____aeabi_ldiv0_veneer>
+10001e90:	f005 f97e 	bl	10007190 <____aeabi_ldiv0_veneer>
 10001e94:	2200      	movs	r2, #0
 10001e96:	2300      	movs	r3, #0
 10001e98:	bd00      	pop	{pc}
@@ -3744,7 +3744,7 @@ Disassembly of section .text:
 10001efe:	4807      	ldr	r0, [pc, #28]	@ (10001f1c <udiv0+0x1e>)
 10001f00:	0001      	movs	r1, r0
 10001f02:	b500      	push	{lr}
-10001f04:	f005 f90c 	bl	10007120 <____aeabi_ldiv0_veneer>
+10001f04:	f005 f944 	bl	10007190 <____aeabi_ldiv0_veneer>
 10001f08:	2200      	movs	r2, #0
 10001f0a:	2300      	movs	r3, #0
 10001f0c:	bd00      	pop	{pc}
@@ -7973,7 +7973,7 @@ Disassembly of section .text:
 10003fda:	2b00      	cmp	r3, #0
 10003fdc:	db03      	blt.n	10003fe6 <stdout_serialize_begin+0x1a>
 10003fde:	4805      	ldr	r0, [pc, #20]	@ (10003ff4 <stdout_serialize_begin+0x28>)
-10003fe0:	f003 f8de 	bl	100071a0 <__mutex_try_enter_block_until_veneer>
+10003fe0:	f003 f8ce 	bl	10007180 <__mutex_try_enter_block_until_veneer>
 10003fe4:	bd10      	pop	{r4, pc}
 10003fe6:	2201      	movs	r2, #1
 10003fe8:	4252      	negs	r2, r2
@@ -7987,7 +7987,7 @@ Disassembly of section .text:
 10003ffc <stdout_serialize_end>:
 10003ffc:	b510      	push	{r4, lr}
 10003ffe:	4802      	ldr	r0, [pc, #8]	@ (10004008 <stdout_serialize_end+0xc>)
-10004000:	f003 f8be 	bl	10007180 <__mutex_exit_veneer>
+10004000:	f003 f886 	bl	10007110 <__mutex_exit_veneer>
 10004004:	bd10      	pop	{r4, pc}
 10004006:	46c0      	nop			@ (mov r8, r8)
 10004008:	20000d00 	.word	0x20000d00
@@ -8184,7 +8184,7 @@ Disassembly of section .text:
 10004192:	2b00      	cmp	r3, #0
 10004194:	db12      	blt.n	100041bc <stdio_usb_out_flush+0x38>
 10004196:	480c      	ldr	r0, [pc, #48]	@ (100041c8 <stdio_usb_out_flush+0x44>)
-10004198:	f003 f802 	bl	100071a0 <__mutex_try_enter_block_until_veneer>
+10004198:	f002 fff2 	bl	10007180 <__mutex_try_enter_block_until_veneer>
 1000419c:	2800      	cmp	r0, #0
 1000419e:	d00c      	beq.n	100041ba <stdio_usb_out_flush+0x36>
 100041a0:	2001      	movs	r0, #1
@@ -8196,7 +8196,7 @@ Disassembly of section .text:
 100041b0:	2800      	cmp	r0, #0
 100041b2:	d1f5      	bne.n	100041a0 <stdio_usb_out_flush+0x1c>
 100041b4:	4804      	ldr	r0, [pc, #16]	@ (100041c8 <stdio_usb_out_flush+0x44>)
-100041b6:	f002 ffe3 	bl	10007180 <__mutex_exit_veneer>
+100041b6:	f002 ffab 	bl	10007110 <__mutex_exit_veneer>
 100041ba:	bd10      	pop	{r4, pc}
 100041bc:	2201      	movs	r2, #1
 100041be:	4252      	negs	r2, r2
@@ -8327,7 +8327,7 @@ Disassembly of section .text:
 100042ca:	b082      	sub	sp, #8
 100042cc:	4822      	ldr	r0, [pc, #136]	@ (10004358 <low_priority_worker_irq+0x90>)
 100042ce:	2100      	movs	r1, #0
-100042d0:	f002 ff46 	bl	10007160 <__mutex_try_enter_veneer>
+100042d0:	f002 ff16 	bl	10007100 <__mutex_try_enter_veneer>
 100042d4:	2800      	cmp	r0, #0
 100042d6:	d11e      	bne.n	10004316 <low_priority_worker_irq+0x4e>
 100042d8:	4b20      	ldr	r3, [pc, #128]	@ (1000435c <low_priority_worker_irq+0x94>)
@@ -8365,7 +8365,7 @@ Disassembly of section .text:
 10004322:	f001 fc79 	bl	10005c18 <tud_cdc_n_available>
 10004326:	0004      	movs	r4, r0
 10004328:	480b      	ldr	r0, [pc, #44]	@ (10004358 <low_priority_worker_irq+0x90>)
-1000432a:	f002 ff29 	bl	10007180 <__mutex_exit_veneer>
+1000432a:	f002 fef1 	bl	10007110 <__mutex_exit_veneer>
 1000432e:	2c00      	cmp	r4, #0
 10004330:	d0ef      	beq.n	10004312 <low_priority_worker_irq+0x4a>
 10004332:	4b0c      	ldr	r3, [pc, #48]	@ (10004364 <low_priority_worker_irq+0x9c>)
@@ -8507,7 +8507,7 @@ Disassembly of section .text:
 10004480:	2b00      	cmp	r3, #0
 10004482:	db1a      	blt.n	100044ba <stdio_usb_in_chars+0x5e>
 10004484:	481b      	ldr	r0, [pc, #108]	@ (100044f4 <stdio_usb_in_chars+0x98>)
-10004486:	f002 fe8b 	bl	100071a0 <__mutex_try_enter_block_until_veneer>
+10004486:	f002 fe7b 	bl	10007180 <__mutex_try_enter_block_until_veneer>
 1000448a:	2800      	cmp	r0, #0
 1000448c:	d02c      	beq.n	100044e8 <stdio_usb_in_chars+0x8c>
 1000448e:	f7ff ffdf 	bl	10004450 <stdio_usb_connected>
@@ -8525,7 +8525,7 @@ Disassembly of section .text:
 100044ac:	425b      	negs	r3, r3
 100044ae:	001c      	movs	r4, r3
 100044b0:	4810      	ldr	r0, [pc, #64]	@ (100044f4 <stdio_usb_in_chars+0x98>)
-100044b2:	f002 fe65 	bl	10007180 <__mutex_exit_veneer>
+100044b2:	f002 fe2d 	bl	10007110 <__mutex_exit_veneer>
 100044b6:	0020      	movs	r0, r4
 100044b8:	bd70      	pop	{r4, r5, r6, pc}
 100044ba:	2201      	movs	r2, #1
@@ -8571,7 +8571,7 @@ Disassembly of section .text:
 10004510:	2b00      	cmp	r3, #0
 10004512:	db06      	blt.n	10004522 <stdio_usb_out_chars+0x26>
 10004514:	482f      	ldr	r0, [pc, #188]	@ (100045d4 <stdio_usb_out_chars+0xd8>)
-10004516:	f002 fe43 	bl	100071a0 <__mutex_try_enter_block_until_veneer>
+10004516:	f002 fe33 	bl	10007180 <__mutex_try_enter_block_until_veneer>
 1000451a:	2800      	cmp	r0, #0
 1000451c:	d105      	bne.n	1000452a <stdio_usb_out_chars+0x2e>
 1000451e:	b003      	add	sp, #12
@@ -8589,7 +8589,7 @@ Disassembly of section .text:
 10004538:	6018      	str	r0, [r3, #0]
 1000453a:	6059      	str	r1, [r3, #4]
 1000453c:	4825      	ldr	r0, [pc, #148]	@ (100045d4 <stdio_usb_out_chars+0xd8>)
-1000453e:	f002 fe1f 	bl	10007180 <__mutex_exit_veneer>
+1000453e:	f002 fde7 	bl	10007110 <__mutex_exit_veneer>
 10004542:	e7ec      	b.n	1000451e <stdio_usb_out_chars+0x22>
 10004544:	2001      	movs	r0, #1
 10004546:	2100      	movs	r1, #0
@@ -8786,7 +8786,7 @@ Disassembly of section .text:
 100046ea:	220d      	movs	r2, #13
 100046ec:	4669      	mov	r1, sp
 100046ee:	0028      	movs	r0, r5
-100046f0:	f002 fcee 	bl	100070d0 <__flash_do_cmd_cs_veneer>
+100046f0:	f002 fcfe 	bl	100070f0 <__flash_do_cmd_cs_veneer>
 100046f4:	2300      	movs	r3, #0
 100046f6:	e004      	b.n	10004702 <flash_get_unique_id+0x3a>
 100046f8:	1d5a      	adds	r2, r3, #5
@@ -9211,7 +9211,7 @@ Disassembly of section .text:
 10004a50:	2140      	movs	r1, #64	@ 0x40
 10004a52:	2080      	movs	r0, #128	@ 0x80
 10004a54:	f7ff ff76 	bl	10004944 <hw_endpoint_open>
-10004a58:	f002 fb52 	bl	10007100 <__reset_non_control_endpoints_veneer>
+10004a58:	f002 fb72 	bl	10007140 <__reset_non_control_endpoints_veneer>
 10004a5c:	2301      	movs	r3, #1
 10004a5e:	642b      	str	r3, [r5, #64]	@ 0x40
 10004a60:	2380      	movs	r3, #128	@ 0x80
@@ -9297,7 +9297,7 @@ Disassembly of section .text:
 
 10004b0e <dcd_edpt_close_all>:
 10004b0e:	b510      	push	{r4, lr}
-10004b10:	f002 faf6 	bl	10007100 <__reset_non_control_endpoints_veneer>
+10004b10:	f002 fb16 	bl	10007140 <__reset_non_control_endpoints_veneer>
 10004b14:	bd10      	pop	{r4, pc}
 	...
 
@@ -9346,7 +9346,7 @@ Disassembly of section .text:
 10004b70:	2280      	movs	r2, #128	@ 0x80
 10004b72:	0112      	lsls	r2, r2, #4
 10004b74:	2100      	movs	r1, #0
-10004b76:	f002 fabb 	bl	100070f0 <___hw_endpoint_buffer_control_update32_veneer>
+10004b76:	f002 faeb 	bl	10007150 <___hw_endpoint_buffer_control_update32_veneer>
 10004b7a:	bd10      	pop	{r4, pc}
 10004b7c:	2201      	movs	r2, #1
 10004b7e:	e7ef      	b.n	10004b60 <dcd_edpt_stall+0x14>
@@ -9371,7 +9371,7 @@ Disassembly of section .text:
 10004ba4:	70c3      	strb	r3, [r0, #3]
 10004ba6:	2200      	movs	r2, #0
 10004ba8:	4902      	ldr	r1, [pc, #8]	@ (10004bb4 <dcd_edpt_clear_stall+0x2c>)
-10004baa:	f002 faa1 	bl	100070f0 <___hw_endpoint_buffer_control_update32_veneer>
+10004baa:	f002 fad1 	bl	10007150 <___hw_endpoint_buffer_control_update32_veneer>
 10004bae:	e7f1      	b.n	10004b94 <dcd_edpt_clear_stall+0xc>
 10004bb0:	20008714 	.word	0x20008714
 10004bb4:	fffff7ff 	.word	0xfffff7ff
@@ -9433,7 +9433,7 @@ Disassembly of section .text:
 10004c26:	76a3      	strb	r3, [r4, #26]
 10004c28:	6125      	str	r5, [r4, #16]
 10004c2a:	0020      	movs	r0, r4
-10004c2c:	f002 fa88 	bl	10007140 <__e15_is_bulkin_ep_veneer>
+10004c2c:	f002 fa78 	bl	10007120 <__e15_is_bulkin_ep_veneer>
 10004c30:	2800      	cmp	r0, #0
 10004c32:	d004      	beq.n	10004c3e <hw_endpoint_xfer_start+0x2e>
 10004c34:	4a0c      	ldr	r2, [pc, #48]	@ (10004c68 <hw_endpoint_xfer_start+0x58>)
@@ -9442,7 +9442,7 @@ Disassembly of section .text:
 10004c3a:	0289      	lsls	r1, r1, #10
 10004c3c:	50d1      	str	r1, [r2, r3]
 10004c3e:	0020      	movs	r0, r4
-10004c40:	f002 fa4e 	bl	100070e0 <__e15_is_critical_frame_period_veneer>
+10004c40:	f002 faae 	bl	100071a0 <__e15_is_critical_frame_period_veneer>
 10004c44:	2800      	cmp	r0, #0
 10004c46:	d00a      	beq.n	10004c5e <hw_endpoint_xfer_start+0x4e>
 10004c48:	2301      	movs	r3, #1
@@ -9452,7 +9452,7 @@ Disassembly of section .text:
 10004c50:	4806      	ldr	r0, [pc, #24]	@ (10004c6c <hw_endpoint_xfer_start+0x5c>)
 10004c52:	f7ff fa81 	bl	10004158 <__wrap_printf>
 10004c56:	0020      	movs	r0, r4
-10004c58:	f002 fa5a 	bl	10007110 <__hw_endpoint_reset_transfer_veneer>
+10004c58:	f002 fa82 	bl	10007160 <__hw_endpoint_reset_transfer_veneer>
 10004c5c:	e7df      	b.n	10004c1e <hw_endpoint_xfer_start+0xe>
 10004c5e:	0020      	movs	r0, r4
 10004c60:	f002 fa86 	bl	10007170 <__hw_endpoint_start_next_buffer_veneer>
@@ -12137,7 +12137,7 @@ Disassembly of section .text:
 10006302:	2101      	movs	r1, #1
 10006304:	4249      	negs	r1, r1
 10006306:	0010      	movs	r0, r2
-10006308:	f000 ff22 	bl	10007150 <__mutex_enter_timeout_ms_veneer>
+10006308:	f000 ff12 	bl	10007130 <__mutex_enter_timeout_ms_veneer>
 1000630c:	7823      	ldrb	r3, [r4, #0]
 1000630e:	07db      	lsls	r3, r3, #31
 10006310:	0fda      	lsrs	r2, r3, #31
@@ -12153,7 +12153,7 @@ Disassembly of section .text:
 10006324:	2301      	movs	r3, #1
 10006326:	001e      	movs	r6, r3
 10006328:	0028      	movs	r0, r5
-1000632a:	f000 ff29 	bl	10007180 <__mutex_exit_veneer>
+1000632a:	f000 fef1 	bl	10007110 <__mutex_exit_veneer>
 1000632e:	0030      	movs	r0, r6
 10006330:	e002      	b.n	10006338 <tu_edpt_claim+0x54>
 10006332:	0016      	movs	r6, r2
@@ -12170,7 +12170,7 @@ Disassembly of section .text:
 10006344:	2101      	movs	r1, #1
 10006346:	4249      	negs	r1, r1
 10006348:	0010      	movs	r0, r2
-1000634a:	f000 ff01 	bl	10007150 <__mutex_enter_timeout_ms_veneer>
+1000634a:	f000 fef1 	bl	10007130 <__mutex_enter_timeout_ms_veneer>
 1000634e:	7823      	ldrb	r3, [r4, #0]
 10006350:	075b      	lsls	r3, r3, #29
 10006352:	0fda      	lsrs	r2, r3, #31
@@ -12178,7 +12178,7 @@ Disassembly of section .text:
 10006356:	2b00      	cmp	r3, #0
 10006358:	db04      	blt.n	10006364 <tu_edpt_release+0x2a>
 1000635a:	0028      	movs	r0, r5
-1000635c:	f000 ff10 	bl	10007180 <__mutex_exit_veneer>
+1000635c:	f000 fed8 	bl	10007110 <__mutex_exit_veneer>
 10006360:	0020      	movs	r0, r4
 10006362:	bd70      	pop	{r4, r5, r6, pc}
 10006364:	7833      	ldrb	r3, [r6, #0]
@@ -12483,7 +12483,7 @@ Disassembly of section .text:
 100065b6:	d003      	beq.n	100065c0 <_tu_fifo_read_n+0x1a>
 100065b8:	2101      	movs	r1, #1
 100065ba:	4249      	negs	r1, r1
-100065bc:	f000 fdc8 	bl	10007150 <__mutex_enter_timeout_ms_veneer>
+100065bc:	f000 fdb8 	bl	10007130 <__mutex_enter_timeout_ms_veneer>
 100065c0:	8923      	ldrh	r3, [r4, #8]
 100065c2:	b29b      	uxth	r3, r3
 100065c4:	8962      	ldrh	r2, [r4, #10]
@@ -12503,7 +12503,7 @@ Disassembly of section .text:
 100065e4:	6920      	ldr	r0, [r4, #16]
 100065e6:	2800      	cmp	r0, #0
 100065e8:	d001      	beq.n	100065ee <_tu_fifo_read_n+0x48>
-100065ea:	f000 fdc9 	bl	10007180 <__mutex_exit_veneer>
+100065ea:	f000 fd91 	bl	10007110 <__mutex_exit_veneer>
 100065ee:	0028      	movs	r0, r5
 100065f0:	b003      	add	sp, #12
 100065f2:	bdf0      	pop	{r4, r5, r6, r7, pc}
@@ -12577,7 +12577,7 @@ Disassembly of section .text:
 10006678:	d003      	beq.n	10006682 <_tu_fifo_write_n+0x1e>
 1000667a:	2101      	movs	r1, #1
 1000667c:	4249      	negs	r1, r1
-1000667e:	f000 fd67 	bl	10007150 <__mutex_enter_timeout_ms_veneer>
+1000667e:	f000 fd57 	bl	10007130 <__mutex_enter_timeout_ms_veneer>
 10006682:	8927      	ldrh	r7, [r4, #8]
 10006684:	b2bf      	uxth	r7, r7
 10006686:	8961      	ldrh	r1, [r4, #10]
@@ -12671,7 +12671,7 @@ Disassembly of section .text:
 1000673c:	68e0      	ldr	r0, [r4, #12]
 1000673e:	2800      	cmp	r0, #0
 10006740:	d001      	beq.n	10006746 <_tu_fifo_write_n+0xe2>
-10006742:	f000 fd1d 	bl	10007180 <__mutex_exit_veneer>
+10006742:	f000 fce5 	bl	10007110 <__mutex_exit_veneer>
 10006746:	0030      	movs	r0, r6
 10006748:	b005      	add	sp, #20
 1000674a:	bdf0      	pop	{r4, r5, r6, r7, pc}
@@ -12700,13 +12700,13 @@ Disassembly of section .text:
 10006774:	d003      	beq.n	1000677e <tu_fifo_config+0x2a>
 10006776:	2101      	movs	r1, #1
 10006778:	4249      	negs	r1, r1
-1000677a:	f000 fce9 	bl	10007150 <__mutex_enter_timeout_ms_veneer>
+1000677a:	f000 fcd9 	bl	10007130 <__mutex_enter_timeout_ms_veneer>
 1000677e:	6920      	ldr	r0, [r4, #16]
 10006780:	2800      	cmp	r0, #0
 10006782:	d003      	beq.n	1000678c <tu_fifo_config+0x38>
 10006784:	2101      	movs	r1, #1
 10006786:	4249      	negs	r1, r1
-10006788:	f000 fce2 	bl	10007150 <__mutex_enter_timeout_ms_veneer>
+10006788:	f000 fcd2 	bl	10007130 <__mutex_enter_timeout_ms_veneer>
 1000678c:	6025      	str	r5, [r4, #0]
 1000678e:	80a6      	strh	r6, [r4, #4]
 10006790:	047a      	lsls	r2, r7, #17
@@ -12729,11 +12729,11 @@ Disassembly of section .text:
 100067b2:	68e0      	ldr	r0, [r4, #12]
 100067b4:	2800      	cmp	r0, #0
 100067b6:	d001      	beq.n	100067bc <tu_fifo_config+0x68>
-100067b8:	f000 fce2 	bl	10007180 <__mutex_exit_veneer>
+100067b8:	f000 fcaa 	bl	10007110 <__mutex_exit_veneer>
 100067bc:	6920      	ldr	r0, [r4, #16]
 100067be:	2800      	cmp	r0, #0
 100067c0:	d007      	beq.n	100067d2 <tu_fifo_config+0x7e>
-100067c2:	f000 fcdd 	bl	10007180 <__mutex_exit_veneer>
+100067c2:	f000 fca5 	bl	10007110 <__mutex_exit_veneer>
 100067c6:	2001      	movs	r0, #1
 100067c8:	bc80      	pop	{r7}
 100067ca:	46b8      	mov	r8, r7
@@ -12835,7 +12835,7 @@ Disassembly of section .text:
 10006876:	d003      	beq.n	10006880 <tu_fifo_read+0x14>
 10006878:	2101      	movs	r1, #1
 1000687a:	4249      	negs	r1, r1
-1000687c:	f000 fc68 	bl	10007150 <__mutex_enter_timeout_ms_veneer>
+1000687c:	f000 fc58 	bl	10007130 <__mutex_enter_timeout_ms_veneer>
 10006880:	8922      	ldrh	r2, [r4, #8]
 10006882:	b292      	uxth	r2, r2
 10006884:	8963      	ldrh	r3, [r4, #10]
@@ -12853,7 +12853,7 @@ Disassembly of section .text:
 100068a0:	6920      	ldr	r0, [r4, #16]
 100068a2:	2800      	cmp	r0, #0
 100068a4:	d001      	beq.n	100068aa <tu_fifo_read+0x3e>
-100068a6:	f000 fc6b 	bl	10007180 <__mutex_exit_veneer>
+100068a6:	f000 fc33 	bl	10007110 <__mutex_exit_veneer>
 100068aa:	0028      	movs	r0, r5
 100068ac:	bd70      	pop	{r4, r5, r6, pc}
 
@@ -12872,7 +12872,7 @@ Disassembly of section .text:
 100068c2:	d003      	beq.n	100068cc <tu_fifo_write+0x14>
 100068c4:	2101      	movs	r1, #1
 100068c6:	4249      	negs	r1, r1
-100068c8:	f000 fc42 	bl	10007150 <__mutex_enter_timeout_ms_veneer>
+100068c8:	f000 fc32 	bl	10007130 <__mutex_enter_timeout_ms_veneer>
 100068cc:	8923      	ldrh	r3, [r4, #8]
 100068ce:	b29b      	uxth	r3, r3
 100068d0:	001e      	movs	r6, r3
@@ -12907,7 +12907,7 @@ Disassembly of section .text:
 10006910:	68e0      	ldr	r0, [r4, #12]
 10006912:	2800      	cmp	r0, #0
 10006914:	d001      	beq.n	1000691a <tu_fifo_write+0x62>
-10006916:	f000 fc33 	bl	10007180 <__mutex_exit_veneer>
+10006916:	f000 fbfb 	bl	10007110 <__mutex_exit_veneer>
 1000691a:	0028      	movs	r0, r5
 1000691c:	bdf8      	pop	{r3, r4, r5, r6, r7, pc}
 
@@ -12925,24 +12925,24 @@ Disassembly of section .text:
 10006930:	d003      	beq.n	1000693a <tu_fifo_clear+0x12>
 10006932:	2101      	movs	r1, #1
 10006934:	4249      	negs	r1, r1
-10006936:	f000 fc0b 	bl	10007150 <__mutex_enter_timeout_ms_veneer>
+10006936:	f000 fbfb 	bl	10007130 <__mutex_enter_timeout_ms_veneer>
 1000693a:	6920      	ldr	r0, [r4, #16]
 1000693c:	2800      	cmp	r0, #0
 1000693e:	d003      	beq.n	10006948 <tu_fifo_clear+0x20>
 10006940:	2101      	movs	r1, #1
 10006942:	4249      	negs	r1, r1
-10006944:	f000 fc04 	bl	10007150 <__mutex_enter_timeout_ms_veneer>
+10006944:	f000 fbf4 	bl	10007130 <__mutex_enter_timeout_ms_veneer>
 10006948:	2300      	movs	r3, #0
 1000694a:	8163      	strh	r3, [r4, #10]
 1000694c:	8123      	strh	r3, [r4, #8]
 1000694e:	68e0      	ldr	r0, [r4, #12]
 10006950:	2800      	cmp	r0, #0
 10006952:	d001      	beq.n	10006958 <tu_fifo_clear+0x30>
-10006954:	f000 fc14 	bl	10007180 <__mutex_exit_veneer>
+10006954:	f000 fbdc 	bl	10007110 <__mutex_exit_veneer>
 10006958:	6920      	ldr	r0, [r4, #16]
 1000695a:	2800      	cmp	r0, #0
 1000695c:	d001      	beq.n	10006962 <tu_fifo_clear+0x3a>
-1000695e:	f000 fc0f 	bl	10007180 <__mutex_exit_veneer>
+1000695e:	f000 fbd7 	bl	10007110 <__mutex_exit_veneer>
 10006962:	2001      	movs	r0, #1
 10006964:	bd10      	pop	{r4, pc}
 
@@ -12955,13 +12955,13 @@ Disassembly of section .text:
 10006970:	d003      	beq.n	1000697a <tu_fifo_set_overwritable+0x14>
 10006972:	2101      	movs	r1, #1
 10006974:	4249      	negs	r1, r1
-10006976:	f000 fbeb 	bl	10007150 <__mutex_enter_timeout_ms_veneer>
+10006976:	f000 fbdb 	bl	10007130 <__mutex_enter_timeout_ms_veneer>
 1000697a:	6920      	ldr	r0, [r4, #16]
 1000697c:	2800      	cmp	r0, #0
 1000697e:	d003      	beq.n	10006988 <tu_fifo_set_overwritable+0x22>
 10006980:	2101      	movs	r1, #1
 10006982:	4249      	negs	r1, r1
-10006984:	f000 fbe4 	bl	10007150 <__mutex_enter_timeout_ms_veneer>
+10006984:	f000 fbd4 	bl	10007130 <__mutex_enter_timeout_ms_veneer>
 10006988:	01eb      	lsls	r3, r5, #7
 1000698a:	79e2      	ldrb	r2, [r4, #7]
 1000698c:	217f      	movs	r1, #127	@ 0x7f
@@ -12971,11 +12971,11 @@ Disassembly of section .text:
 10006994:	68e0      	ldr	r0, [r4, #12]
 10006996:	2800      	cmp	r0, #0
 10006998:	d001      	beq.n	1000699e <tu_fifo_set_overwritable+0x38>
-1000699a:	f000 fbf1 	bl	10007180 <__mutex_exit_veneer>
+1000699a:	f000 fbb9 	bl	10007110 <__mutex_exit_veneer>
 1000699e:	6920      	ldr	r0, [r4, #16]
 100069a0:	2800      	cmp	r0, #0
 100069a2:	d001      	beq.n	100069a8 <tu_fifo_set_overwritable+0x42>
-100069a4:	f000 fbec 	bl	10007180 <__mutex_exit_veneer>
+100069a4:	f000 fbb4 	bl	10007110 <__mutex_exit_veneer>
 100069a8:	2001      	movs	r0, #1
 100069aa:	bd70      	pop	{r4, r5, r6, pc}
 
@@ -13871,95 +13871,95 @@ Disassembly of section .text:
 100070c8:	80808080 	.word	0x80808080
 100070cc:	00000000 	.word	0x00000000
 
-100070d0 <__flash_do_cmd_cs_veneer>:
+100070d0 <__spi_read16_blocking_veneer>:
 100070d0:	b401      	push	{r0}
-100070d2:	4802      	ldr	r0, [pc, #8]	@ (100070dc <__flash_do_cmd_cs_veneer+0xc>)
+100070d2:	4802      	ldr	r0, [pc, #8]	@ (100070dc <__spi_read16_blocking_veneer+0xc>)
 100070d4:	4684      	mov	ip, r0
 100070d6:	bc01      	pop	{r0}
 100070d8:	4760      	bx	ip
 100070da:	bf00      	nop
-100070dc:	200002cd 	.word	0x200002cd
+100070dc:	20000b19 	.word	0x20000b19
 
-100070e0 <__e15_is_critical_frame_period_veneer>:
+100070e0 <____aeabi_idiv0_veneer>:
 100070e0:	b401      	push	{r0}
-100070e2:	4802      	ldr	r0, [pc, #8]	@ (100070ec <__e15_is_critical_frame_period_veneer+0xc>)
+100070e2:	4802      	ldr	r0, [pc, #8]	@ (100070ec <____aeabi_idiv0_veneer+0xc>)
 100070e4:	4684      	mov	ip, r0
 100070e6:	bc01      	pop	{r0}
 100070e8:	4760      	bx	ip
 100070ea:	bf00      	nop
-100070ec:	20000741 	.word	0x20000741
+100070ec:	20000b5d 	.word	0x20000b5d
 
-100070f0 <___hw_endpoint_buffer_control_update32_veneer>:
+100070f0 <__flash_do_cmd_cs_veneer>:
 100070f0:	b401      	push	{r0}
-100070f2:	4802      	ldr	r0, [pc, #8]	@ (100070fc <___hw_endpoint_buffer_control_update32_veneer+0xc>)
+100070f2:	4802      	ldr	r0, [pc, #8]	@ (100070fc <__flash_do_cmd_cs_veneer+0xc>)
 100070f4:	4684      	mov	ip, r0
 100070f6:	bc01      	pop	{r0}
 100070f8:	4760      	bx	ip
 100070fa:	bf00      	nop
-100070fc:	2000081d 	.word	0x2000081d
+100070fc:	200002cd 	.word	0x200002cd
 
-10007100 <__reset_non_control_endpoints_veneer>:
+10007100 <__mutex_try_enter_veneer>:
 10007100:	b401      	push	{r0}
-10007102:	4802      	ldr	r0, [pc, #8]	@ (1000710c <__reset_non_control_endpoints_veneer+0xc>)
+10007102:	4802      	ldr	r0, [pc, #8]	@ (1000710c <__mutex_try_enter_veneer+0xc>)
 10007104:	4684      	mov	ip, r0
 10007106:	bc01      	pop	{r0}
 10007108:	4760      	bx	ip
 1000710a:	bf00      	nop
-1000710c:	200003d1 	.word	0x200003d1
+1000710c:	200000c1 	.word	0x200000c1
 
-10007110 <__hw_endpoint_reset_transfer_veneer>:
+10007110 <__mutex_exit_veneer>:
 10007110:	b401      	push	{r0}
-10007112:	4802      	ldr	r0, [pc, #8]	@ (1000711c <__hw_endpoint_reset_transfer_veneer+0xc>)
+10007112:	4802      	ldr	r0, [pc, #8]	@ (1000711c <__mutex_exit_veneer+0xc>)
 10007114:	4684      	mov	ip, r0
 10007116:	bc01      	pop	{r0}
 10007118:	4760      	bx	ip
 1000711a:	bf00      	nop
-1000711c:	20000811 	.word	0x20000811
+1000711c:	200001f9 	.word	0x200001f9
 
-10007120 <____aeabi_ldiv0_veneer>:
+10007120 <__e15_is_bulkin_ep_veneer>:
 10007120:	b401      	push	{r0}
-10007122:	4802      	ldr	r0, [pc, #8]	@ (1000712c <____aeabi_ldiv0_veneer+0xc>)
+10007122:	4802      	ldr	r0, [pc, #8]	@ (1000712c <__e15_is_bulkin_ep_veneer+0xc>)
 10007124:	4684      	mov	ip, r0
 10007126:	bc01      	pop	{r0}
 10007128:	4760      	bx	ip
 1000712a:	bf00      	nop
-1000712c:	20000b5d 	.word	0x20000b5d
+1000712c:	20000715 	.word	0x20000715
 
-10007130 <____aeabi_idiv0_veneer>:
+10007130 <__mutex_enter_timeout_ms_veneer>:
 10007130:	b401      	push	{r0}
-10007132:	4802      	ldr	r0, [pc, #8]	@ (1000713c <____aeabi_idiv0_veneer+0xc>)
+10007132:	4802      	ldr	r0, [pc, #8]	@ (1000713c <__mutex_enter_timeout_ms_veneer+0xc>)
 10007134:	4684      	mov	ip, r0
 10007136:	bc01      	pop	{r0}
 10007138:	4760      	bx	ip
 1000713a:	bf00      	nop
-1000713c:	20000b5d 	.word	0x20000b5d
+1000713c:	200001bd 	.word	0x200001bd
 
-10007140 <__e15_is_bulkin_ep_veneer>:
+10007140 <__reset_non_control_endpoints_veneer>:
 10007140:	b401      	push	{r0}
-10007142:	4802      	ldr	r0, [pc, #8]	@ (1000714c <__e15_is_bulkin_ep_veneer+0xc>)
+10007142:	4802      	ldr	r0, [pc, #8]	@ (1000714c <__reset_non_control_endpoints_veneer+0xc>)
 10007144:	4684      	mov	ip, r0
 10007146:	bc01      	pop	{r0}
 10007148:	4760      	bx	ip
 1000714a:	bf00      	nop
-1000714c:	20000715 	.word	0x20000715
+1000714c:	200003d1 	.word	0x200003d1
 
-10007150 <__mutex_enter_timeout_ms_veneer>:
+10007150 <___hw_endpoint_buffer_control_update32_veneer>:
 10007150:	b401      	push	{r0}
-10007152:	4802      	ldr	r0, [pc, #8]	@ (1000715c <__mutex_enter_timeout_ms_veneer+0xc>)
+10007152:	4802      	ldr	r0, [pc, #8]	@ (1000715c <___hw_endpoint_buffer_control_update32_veneer+0xc>)
 10007154:	4684      	mov	ip, r0
 10007156:	bc01      	pop	{r0}
 10007158:	4760      	bx	ip
 1000715a:	bf00      	nop
-1000715c:	200001bd 	.word	0x200001bd
+1000715c:	2000081d 	.word	0x2000081d
 
-10007160 <__mutex_try_enter_veneer>:
+10007160 <__hw_endpoint_reset_transfer_veneer>:
 10007160:	b401      	push	{r0}
-10007162:	4802      	ldr	r0, [pc, #8]	@ (1000716c <__mutex_try_enter_veneer+0xc>)
+10007162:	4802      	ldr	r0, [pc, #8]	@ (1000716c <__hw_endpoint_reset_transfer_veneer+0xc>)
 10007164:	4684      	mov	ip, r0
 10007166:	bc01      	pop	{r0}
 10007168:	4760      	bx	ip
 1000716a:	bf00      	nop
-1000716c:	200000c1 	.word	0x200000c1
+1000716c:	20000811 	.word	0x20000811
 
 10007170 <__hw_endpoint_start_next_buffer_veneer>:
 10007170:	b401      	push	{r0}
@@ -13970,32 +13970,32 @@ Disassembly of section .text:
 1000717a:	bf00      	nop
 1000717c:	20000869 	.word	0x20000869
 
-10007180 <__mutex_exit_veneer>:
+10007180 <__mutex_try_enter_block_until_veneer>:
 10007180:	b401      	push	{r0}
-10007182:	4802      	ldr	r0, [pc, #8]	@ (1000718c <__mutex_exit_veneer+0xc>)
+10007182:	4802      	ldr	r0, [pc, #8]	@ (1000718c <__mutex_try_enter_block_until_veneer+0xc>)
 10007184:	4684      	mov	ip, r0
 10007186:	bc01      	pop	{r0}
 10007188:	4760      	bx	ip
 1000718a:	bf00      	nop
-1000718c:	200001f9 	.word	0x200001f9
+1000718c:	20000189 	.word	0x20000189
 
-10007190 <__spi_read16_blocking_veneer>:
+10007190 <____aeabi_ldiv0_veneer>:
 10007190:	b401      	push	{r0}
-10007192:	4802      	ldr	r0, [pc, #8]	@ (1000719c <__spi_read16_blocking_veneer+0xc>)
+10007192:	4802      	ldr	r0, [pc, #8]	@ (1000719c <____aeabi_ldiv0_veneer+0xc>)
 10007194:	4684      	mov	ip, r0
 10007196:	bc01      	pop	{r0}
 10007198:	4760      	bx	ip
 1000719a:	bf00      	nop
-1000719c:	20000b19 	.word	0x20000b19
+1000719c:	20000b5d 	.word	0x20000b5d
 
-100071a0 <__mutex_try_enter_block_until_veneer>:
+100071a0 <__e15_is_critical_frame_period_veneer>:
 100071a0:	b401      	push	{r0}
-100071a2:	4802      	ldr	r0, [pc, #8]	@ (100071ac <__mutex_try_enter_block_until_veneer+0xc>)
+100071a2:	4802      	ldr	r0, [pc, #8]	@ (100071ac <__e15_is_critical_frame_period_veneer+0xc>)
 100071a4:	4684      	mov	ip, r0
 100071a6:	bc01      	pop	{r0}
 100071a8:	4760      	bx	ip
 100071aa:	bf00      	nop
-100071ac:	20000189 	.word	0x20000189
+100071ac:	20000741 	.word	0x20000741
 
 100071b0 <__pre_init_runtime_init_early_resets>:
 100071b0:	10001b81                                ....
@@ -14106,7 +14106,7 @@ Disassembly of section .data:
 20000148:	f381 8810 	msr	PRIMASK, r1
 2000014c:	0028      	movs	r0, r5
 2000014e:	0031      	movs	r1, r6
-20000150:	f000 fd2e 	bl	20000bb0 <__best_effort_wfe_or_timeout_veneer>
+20000150:	f000 fd36 	bl	20000bc0 <__best_effort_wfe_or_timeout_veneer>
 20000154:	2800      	cmp	r0, #0
 20000156:	d0e5      	beq.n	20000124 <mutex_enter_block_until+0x18>
 20000158:	2000      	movs	r0, #0
@@ -14115,7 +14115,7 @@ Disassembly of section .data:
 2000015e:	4a08      	ldr	r2, [pc, #32]	@ (20000180 <mutex_enter_block_until+0x74>)
 20000160:	4808      	ldr	r0, [pc, #32]	@ (20000184 <mutex_enter_block_until+0x78>)
 20000162:	21a8      	movs	r1, #168	@ 0xa8
-20000164:	f000 fd2c 	bl	20000bc0 <____assert_func_veneer>
+20000164:	f000 fd34 	bl	20000bd0 <____assert_func_veneer>
 20000168:	7127      	strb	r7, [r4, #4]
 2000016a:	6823      	ldr	r3, [r4, #0]
 2000016c:	f3bf 8f5f 	dmb	sy
@@ -14158,7 +14158,7 @@ Disassembly of section .data:
 200001bc:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
 200001be:	0007      	movs	r7, r0
 200001c0:	000c      	movs	r4, r1
-200001c2:	f000 fccd 	bl	20000b60 <__time_us_64_veneer>
+200001c2:	f000 fce5 	bl	20000b90 <__time_us_64_veneer>
 200001c6:	0005      	movs	r5, r0
 200001c8:	000e      	movs	r6, r1
 200001ca:	22fa      	movs	r2, #250	@ 0xfa
@@ -14166,7 +14166,7 @@ Disassembly of section .data:
 200001ce:	2300      	movs	r3, #0
 200001d0:	0020      	movs	r0, r4
 200001d2:	2100      	movs	r1, #0
-200001d4:	f000 fccc 	bl	20000b70 <____wrap___aeabi_lmul_veneer>
+200001d4:	f000 fcc4 	bl	20000b60 <____wrap___aeabi_lmul_veneer>
 200001d8:	002a      	movs	r2, r5
 200001da:	0033      	movs	r3, r6
 200001dc:	1812      	adds	r2, r2, r0
@@ -14208,7 +14208,7 @@ Disassembly of section .data:
 2000022c:	4a03      	ldr	r2, [pc, #12]	@ (2000023c <mutex_exit+0x44>)
 2000022e:	4804      	ldr	r0, [pc, #16]	@ (20000240 <mutex_exit+0x48>)
 20000230:	21d9      	movs	r1, #217	@ 0xd9
-20000232:	f000 fcc5 	bl	20000bc0 <____assert_func_veneer>
+20000232:	f000 fccd 	bl	20000bd0 <____assert_func_veneer>
 20000236:	46c0      	nop			@ (mov r8, r8)
 20000238:	1000751c 	.word	0x1000751c
 2000023c:	10007f84 	.word	0x10007f84
@@ -14342,7 +14342,7 @@ Disassembly of section .data:
 2000033a:	2196      	movs	r1, #150	@ 0x96
 2000033c:	4823      	ldr	r0, [pc, #140]	@ (200003cc <flash_do_cmd_cs+0x100>)
 2000033e:	0049      	lsls	r1, r1, #1
-20000340:	f000 fc3e 	bl	20000bc0 <____assert_func_veneer>
+20000340:	f000 fc46 	bl	20000bd0 <____assert_func_veneer>
 20000344:	2b00      	cmp	r3, #0
 20000346:	d007      	beq.n	20000358 <flash_do_cmd_cs+0x8c>
 20000348:	2900      	cmp	r1, #0
@@ -14423,7 +14423,7 @@ Disassembly of section .data:
 200003ee:	22f0      	movs	r2, #240	@ 0xf0
 200003f0:	0092      	lsls	r2, r2, #2
 200003f2:	2100      	movs	r1, #0
-200003f4:	f000 fbec 	bl	20000bd0 <____wrap_memset_veneer>
+200003f4:	f000 fbbc 	bl	20000b70 <____wrap_memset_veneer>
 200003f8:	4b03      	ldr	r3, [pc, #12]	@ (20000408 <reset_non_control_endpoints+0x38>)
 200003fa:	4a04      	ldr	r2, [pc, #16]	@ (2000040c <reset_non_control_endpoints+0x3c>)
 200003fc:	601a      	str	r2, [r3, #0]
@@ -14634,7 +14634,7 @@ Disassembly of section .data:
 200005a8:	2c00      	cmp	r4, #0
 200005aa:	d0e1      	beq.n	20000570 <dcd_rp2040_irq+0xc4>
 200005ac:	2601      	movs	r6, #1
-200005ae:	f000 fb27 	bl	20000c00 <__rp2040_chip_version_veneer>
+200005ae:	f000 fae7 	bl	20000b80 <__rp2040_chip_version_veneer>
 200005b2:	2801      	cmp	r0, #1
 200005b4:	d8de      	bhi.n	20000574 <dcd_rp2040_irq+0xc8>
 200005b6:	22c0      	movs	r2, #192	@ 0xc0
@@ -14644,7 +14644,7 @@ Disassembly of section .data:
 200005be:	f000 f92d 	bl	2000081c <_hw_endpoint_buffer_control_update32>
 200005c2:	4640      	mov	r0, r8
 200005c4:	f000 f924 	bl	20000810 <hw_endpoint_reset_transfer>
-200005c8:	f000 fb1a 	bl	20000c00 <__rp2040_chip_version_veneer>
+200005c8:	f000 fada 	bl	20000b80 <__rp2040_chip_version_veneer>
 200005cc:	2801      	cmp	r0, #1
 200005ce:	d9d9      	bls.n	20000584 <dcd_rp2040_irq+0xd8>
 200005d0:	4b31      	ldr	r3, [pc, #196]	@ (20000698 <dcd_rp2040_irq+0x1ec>)
@@ -14730,7 +14730,7 @@ Disassembly of section .data:
 2000067a:	0039      	movs	r1, r7
 2000067c:	4069      	eors	r1, r5
 2000067e:	4809      	ldr	r0, [pc, #36]	@ (200006a4 <dcd_rp2040_irq+0x1f8>)
-20000680:	f000 fa86 	bl	20000b90 <__panic_veneer>
+20000680:	f000 fab6 	bl	20000bf0 <__panic_veneer>
 20000684:	50110000 	.word	0x50110000
 20000688:	40054000 	.word	0x40054000
 2000068c:	200012cc 	.word	0x200012cc
@@ -14787,7 +14787,7 @@ Disassembly of section .data:
 200006fc:	18c0      	adds	r0, r0, r3
 200006fe:	6921      	ldr	r1, [r4, #16]
 20000700:	0032      	movs	r2, r6
-20000702:	f000 fa4d 	bl	20000ba0 <__unaligned_memcpy_veneer>
+20000702:	f000 fa55 	bl	20000bb0 <__unaligned_memcpy_veneer>
 20000706:	6923      	ldr	r3, [r4, #16]
 20000708:	199b      	adds	r3, r3, r6
 2000070a:	6123      	str	r3, [r4, #16]
@@ -14870,7 +14870,7 @@ Disassembly of section .data:
 200007a2:	4a0e      	ldr	r2, [pc, #56]	@ (200007dc <sync_ep_buffer+0x6c>)
 200007a4:	480e      	ldr	r0, [pc, #56]	@ (200007e0 <sync_ep_buffer+0x70>)
 200007a6:	21e8      	movs	r1, #232	@ 0xe8
-200007a8:	f000 fa0a 	bl	20000bc0 <____assert_func_veneer>
+200007a8:	f000 fa12 	bl	20000bd0 <____assert_func_veneer>
 200007ac:	041b      	lsls	r3, r3, #16
 200007ae:	d50d      	bpl.n	200007cc <sync_ep_buffer+0x5c>
 200007b0:	6920      	ldr	r0, [r4, #16]
@@ -14878,7 +14878,7 @@ Disassembly of section .data:
 200007b4:	0189      	lsls	r1, r1, #6
 200007b6:	1859      	adds	r1, r3, r1
 200007b8:	002a      	movs	r2, r5
-200007ba:	f000 f9f1 	bl	20000ba0 <__unaligned_memcpy_veneer>
+200007ba:	f000 f9f9 	bl	20000bb0 <__unaligned_memcpy_veneer>
 200007be:	8ae3      	ldrh	r3, [r4, #22]
 200007c0:	195b      	adds	r3, r3, r5
 200007c2:	82e3      	strh	r3, [r4, #22]
@@ -14890,7 +14890,7 @@ Disassembly of section .data:
 200007ce:	4a03      	ldr	r2, [pc, #12]	@ (200007dc <sync_ep_buffer+0x6c>)
 200007d0:	4803      	ldr	r0, [pc, #12]	@ (200007e0 <sync_ep_buffer+0x70>)
 200007d2:	21ee      	movs	r1, #238	@ 0xee
-200007d4:	f000 f9f4 	bl	20000bc0 <____assert_func_veneer>
+200007d4:	f000 f9fc 	bl	20000bd0 <____assert_func_veneer>
 200007d8:	10007cdc 	.word	0x10007cdc
 200007dc:	100082dc 	.word	0x100082dc
 200007e0:	10007cfc 	.word	0x10007cfc
@@ -14955,7 +14955,7 @@ Disassembly of section .data:
 20000852:	bd10      	pop	{r4, pc}
 20000854:	7881      	ldrb	r1, [r0, #2]
 20000856:	4803      	ldr	r0, [pc, #12]	@ (20000864 <_hw_endpoint_buffer_control_update32+0x48>)
-20000858:	f000 f99a 	bl	20000b90 <__panic_veneer>
+20000858:	f000 f9ca 	bl	20000bf0 <__panic_veneer>
 2000085c:	fffffbff 	.word	0xfffffbff
 20000860:	50110000 	.word	0x50110000
 20000864:	10007d78 	.word	0x10007d78
@@ -15032,7 +15032,7 @@ Disassembly of section .data:
 200008fa:	bd70      	pop	{r4, r5, r6, pc}
 200008fc:	7881      	ldrb	r1, [r0, #2]
 200008fe:	4808      	ldr	r0, [pc, #32]	@ (20000920 <hw_endpoint_xfer_continue+0x3c>)
-20000900:	f000 f946 	bl	20000b90 <__panic_veneer>
+20000900:	f000 f976 	bl	20000bf0 <__panic_veneer>
 20000904:	0020      	movs	r0, r4
 20000906:	f7ff ff1b 	bl	20000740 <e15_is_critical_frame_period>
 2000090a:	1e05      	subs	r5, r0, #0
@@ -15112,7 +15112,7 @@ Disassembly of section .data:
 200009a8:	7828      	ldrb	r0, [r5, #0]
 200009aa:	7869      	ldrb	r1, [r5, #1]
 200009ac:	0032      	movs	r2, r6
-200009ae:	f000 f8e7 	bl	20000b80 <__tud_event_hook_cb_veneer>
+200009ae:	f000 f927 	bl	20000c00 <__tud_event_hook_cb_veneer>
 200009b2:	b004      	add	sp, #16
 200009b4:	bd70      	pop	{r4, r5, r6, pc}
 200009b6:	4b51      	ldr	r3, [pc, #324]	@ (20000afc <dcd_event_handler+0x1d8>)
@@ -15172,7 +15172,7 @@ Disassembly of section .data:
 20000a22:	220c      	movs	r2, #12
 20000a24:	2100      	movs	r1, #0
 20000a26:	0020      	movs	r0, r4
-20000a28:	f000 f8d2 	bl	20000bd0 <____wrap_memset_veneer>
+20000a28:	f000 f8a2 	bl	20000b70 <____wrap_memset_veneer>
 20000a2c:	782b      	ldrb	r3, [r5, #0]
 20000a2e:	7023      	strb	r3, [r4, #0]
 20000a30:	2305      	movs	r3, #5
@@ -15202,7 +15202,7 @@ Disassembly of section .data:
 20000a6a:	7818      	ldrb	r0, [r3, #0]
 20000a6c:	7859      	ldrb	r1, [r3, #1]
 20000a6e:	0032      	movs	r2, r6
-20000a70:	f000 f886 	bl	20000b80 <__tud_event_hook_cb_veneer>
+20000a70:	f000 f8c6 	bl	20000c00 <__tud_event_hook_cb_veneer>
 20000a74:	4b21      	ldr	r3, [pc, #132]	@ (20000afc <dcd_event_handler+0x1d8>)
 20000a76:	78db      	ldrb	r3, [r3, #3]
 20000a78:	07db      	lsls	r3, r3, #31
@@ -15240,25 +15240,25 @@ Disassembly of section .data:
 20000ac2:	7818      	ldrb	r0, [r3, #0]
 20000ac4:	7859      	ldrb	r1, [r3, #1]
 20000ac6:	0032      	movs	r2, r6
-20000ac8:	f000 f85a 	bl	20000b80 <__tud_event_hook_cb_veneer>
+20000ac8:	f000 f89a 	bl	20000c00 <__tud_event_hook_cb_veneer>
 20000acc:	e771      	b.n	200009b2 <dcd_event_handler+0x8e>
 20000ace:	2266      	movs	r2, #102	@ 0x66
 20000ad0:	490f      	ldr	r1, [pc, #60]	@ (20000b10 <dcd_event_handler+0x1ec>)
 20000ad2:	4810      	ldr	r0, [pc, #64]	@ (20000b14 <dcd_event_handler+0x1f0>)
 20000ad4:	32ff      	adds	r2, #255	@ 0xff
-20000ad6:	f000 f88b 	bl	20000bf0 <____wrap_printf_veneer>
+20000ad6:	f000 f863 	bl	20000ba0 <____wrap_printf_veneer>
 20000ada:	e7cb      	b.n	20000a74 <dcd_event_handler+0x150>
 20000adc:	2266      	movs	r2, #102	@ 0x66
 20000ade:	490c      	ldr	r1, [pc, #48]	@ (20000b10 <dcd_event_handler+0x1ec>)
 20000ae0:	480c      	ldr	r0, [pc, #48]	@ (20000b14 <dcd_event_handler+0x1f0>)
 20000ae2:	32ff      	adds	r2, #255	@ 0xff
-20000ae4:	f000 f884 	bl	20000bf0 <____wrap_printf_veneer>
+20000ae4:	f000 f85c 	bl	20000ba0 <____wrap_printf_veneer>
 20000ae8:	e763      	b.n	200009b2 <dcd_event_handler+0x8e>
 20000aea:	2266      	movs	r2, #102	@ 0x66
 20000aec:	4908      	ldr	r1, [pc, #32]	@ (20000b10 <dcd_event_handler+0x1ec>)
 20000aee:	4809      	ldr	r0, [pc, #36]	@ (20000b14 <dcd_event_handler+0x1f0>)
 20000af0:	32ff      	adds	r2, #255	@ 0xff
-20000af2:	f000 f87d 	bl	20000bf0 <____wrap_printf_veneer>
+20000af2:	f000 f855 	bl	20000ba0 <____wrap_printf_veneer>
 20000af6:	e75c      	b.n	200009b2 <dcd_event_handler+0x8e>
 20000af8:	20008d5b 	.word	0x20008d5b
 20000afc:	20001048 	.word	0x20001048
@@ -15309,77 +15309,77 @@ Disassembly of section .data:
 20000b5c:	4770      	bx	lr
 20000b5e:	46c0      	nop			@ (mov r8, r8)
 
-20000b60 <__time_us_64_veneer>:
+20000b60 <____wrap___aeabi_lmul_veneer>:
 20000b60:	b401      	push	{r0}
-20000b62:	4802      	ldr	r0, [pc, #8]	@ (20000b6c <__time_us_64_veneer+0xc>)
+20000b62:	4802      	ldr	r0, [pc, #8]	@ (20000b6c <____wrap___aeabi_lmul_veneer+0xc>)
 20000b64:	4684      	mov	ip, r0
 20000b66:	bc01      	pop	{r0}
 20000b68:	4760      	bx	ip
 20000b6a:	bf00      	nop
-20000b6c:	10001769 	.word	0x10001769
+20000b6c:	10002a19 	.word	0x10002a19
 
-20000b70 <____wrap___aeabi_lmul_veneer>:
+20000b70 <____wrap_memset_veneer>:
 20000b70:	b401      	push	{r0}
-20000b72:	4802      	ldr	r0, [pc, #8]	@ (20000b7c <____wrap___aeabi_lmul_veneer+0xc>)
+20000b72:	4802      	ldr	r0, [pc, #8]	@ (20000b7c <____wrap_memset_veneer+0xc>)
 20000b74:	4684      	mov	ip, r0
 20000b76:	bc01      	pop	{r0}
 20000b78:	4760      	bx	ip
 20000b7a:	bf00      	nop
-20000b7c:	10002a19 	.word	0x10002a19
+20000b7c:	10002c75 	.word	0x10002c75
 
-20000b80 <__tud_event_hook_cb_veneer>:
+20000b80 <__rp2040_chip_version_veneer>:
 20000b80:	b401      	push	{r0}
-20000b82:	4802      	ldr	r0, [pc, #8]	@ (20000b8c <__tud_event_hook_cb_veneer+0xc>)
+20000b82:	4802      	ldr	r0, [pc, #8]	@ (20000b8c <__rp2040_chip_version_veneer+0xc>)
 20000b84:	4684      	mov	ip, r0
 20000b86:	bc01      	pop	{r0}
 20000b88:	4760      	bx	ip
 20000b8a:	bf00      	nop
-20000b8c:	10004ea5 	.word	0x10004ea5
+20000b8c:	100007dd 	.word	0x100007dd
 
-20000b90 <__panic_veneer>:
+20000b90 <__time_us_64_veneer>:
 20000b90:	b401      	push	{r0}
-20000b92:	4802      	ldr	r0, [pc, #8]	@ (20000b9c <__panic_veneer+0xc>)
+20000b92:	4802      	ldr	r0, [pc, #8]	@ (20000b9c <__time_us_64_veneer+0xc>)
 20000b94:	4684      	mov	ip, r0
 20000b96:	bc01      	pop	{r0}
 20000b98:	4760      	bx	ip
 20000b9a:	bf00      	nop
-20000b9c:	10000831 	.word	0x10000831
+20000b9c:	10001769 	.word	0x10001769
 
-20000ba0 <__unaligned_memcpy_veneer>:
+20000ba0 <____wrap_printf_veneer>:
 20000ba0:	b401      	push	{r0}
-20000ba2:	4802      	ldr	r0, [pc, #8]	@ (20000bac <__unaligned_memcpy_veneer+0xc>)
+20000ba2:	4802      	ldr	r0, [pc, #8]	@ (20000bac <____wrap_printf_veneer+0xc>)
 20000ba4:	4684      	mov	ip, r0
 20000ba6:	bc01      	pop	{r0}
 20000ba8:	4760      	bx	ip
 20000baa:	bf00      	nop
-20000bac:	10004bb9 	.word	0x10004bb9
+20000bac:	10004159 	.word	0x10004159
 
-20000bb0 <__best_effort_wfe_or_timeout_veneer>:
+20000bb0 <__unaligned_memcpy_veneer>:
 20000bb0:	b401      	push	{r0}
-20000bb2:	4802      	ldr	r0, [pc, #8]	@ (20000bbc <__best_effort_wfe_or_timeout_veneer+0xc>)
+20000bb2:	4802      	ldr	r0, [pc, #8]	@ (20000bbc <__unaligned_memcpy_veneer+0xc>)
 20000bb4:	4684      	mov	ip, r0
 20000bb6:	bc01      	pop	{r0}
 20000bb8:	4760      	bx	ip
 20000bba:	bf00      	nop
-20000bbc:	1000157d 	.word	0x1000157d
+20000bbc:	10004bb9 	.word	0x10004bb9
 
-20000bc0 <____assert_func_veneer>:
+20000bc0 <__best_effort_wfe_or_timeout_veneer>:
 20000bc0:	b401      	push	{r0}
-20000bc2:	4802      	ldr	r0, [pc, #8]	@ (20000bcc <____assert_func_veneer+0xc>)
+20000bc2:	4802      	ldr	r0, [pc, #8]	@ (20000bcc <__best_effort_wfe_or_timeout_veneer+0xc>)
 20000bc4:	4684      	mov	ip, r0
 20000bc6:	bc01      	pop	{r0}
 20000bc8:	4760      	bx	ip
 20000bca:	bf00      	nop
-20000bcc:	10003e81 	.word	0x10003e81
+20000bcc:	1000157d 	.word	0x1000157d
 
-20000bd0 <____wrap_memset_veneer>:
+20000bd0 <____assert_func_veneer>:
 20000bd0:	b401      	push	{r0}
-20000bd2:	4802      	ldr	r0, [pc, #8]	@ (20000bdc <____wrap_memset_veneer+0xc>)
+20000bd2:	4802      	ldr	r0, [pc, #8]	@ (20000bdc <____assert_func_veneer+0xc>)
 20000bd4:	4684      	mov	ip, r0
 20000bd6:	bc01      	pop	{r0}
 20000bd8:	4760      	bx	ip
 20000bda:	bf00      	nop
-20000bdc:	10002c75 	.word	0x10002c75
+20000bdc:	10003e81 	.word	0x10003e81
 
 20000be0 <__tu_fifo_write_veneer>:
 20000be0:	b401      	push	{r0}
@@ -15390,23 +15390,23 @@ Disassembly of section .data:
 20000bea:	bf00      	nop
 20000bec:	100068b9 	.word	0x100068b9
 
-20000bf0 <____wrap_printf_veneer>:
+20000bf0 <__panic_veneer>:
 20000bf0:	b401      	push	{r0}
-20000bf2:	4802      	ldr	r0, [pc, #8]	@ (20000bfc <____wrap_printf_veneer+0xc>)
+20000bf2:	4802      	ldr	r0, [pc, #8]	@ (20000bfc <__panic_veneer+0xc>)
 20000bf4:	4684      	mov	ip, r0
 20000bf6:	bc01      	pop	{r0}
 20000bf8:	4760      	bx	ip
 20000bfa:	bf00      	nop
-20000bfc:	10004159 	.word	0x10004159
+20000bfc:	10000831 	.word	0x10000831
 
-20000c00 <__rp2040_chip_version_veneer>:
+20000c00 <__tud_event_hook_cb_veneer>:
 20000c00:	b401      	push	{r0}
-20000c02:	4802      	ldr	r0, [pc, #8]	@ (20000c0c <__rp2040_chip_version_veneer+0xc>)
+20000c02:	4802      	ldr	r0, [pc, #8]	@ (20000c0c <__tud_event_hook_cb_veneer+0xc>)
 20000c04:	4684      	mov	ip, r0
 20000c06:	bc01      	pop	{r0}
 20000c08:	4760      	bx	ip
 20000c0a:	bf00      	nop
-20000c0c:	100007dd 	.word	0x100007dd
+20000c0c:	10004ea5 	.word	0x10004ea5
 
 20000c10 <striped_spin_lock_num>:
 20000c10:	00000010                                ....
