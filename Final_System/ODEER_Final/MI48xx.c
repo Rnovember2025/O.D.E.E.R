@@ -33,6 +33,7 @@ void Start_I2C(void) {
 void Setup_GPIO(void) {
     gpio_init(READY_PIN);
     gpio_set_dir(READY_PIN, GPIO_IN);
+    gpio_pull_down(READY_PIN);
 
     gpio_init(RESET_PIN);
     gpio_set_dir(RESET_PIN, GPIO_OUT);

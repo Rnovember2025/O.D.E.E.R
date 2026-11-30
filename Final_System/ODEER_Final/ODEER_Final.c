@@ -7,10 +7,8 @@
 #include "Transform.h"
 #include "hardware/sync.h"
 
-int main()
-{
+int main() {
     stdio_init_all();
-
     setup_I2C_0();
 
     multicore_launch_core1(thermal_camera_main);
@@ -27,14 +25,13 @@ int main()
         __dmb();
 
         gpio_put(ON_BOARD_LED, 1);
-
-        Detect_Hotspot_Average(frame, &hotspot_location);
-        //Transform(&hotspot_location);
-        Write_ESP32(&hotspot_location);
-
+        if (Detect_Hotspot_Average(frame, &hotspot_location)) {
+            Transform(&hotspot_location);
+            Write_ESP32(&hotspot_location);
+        }
         gpio_put(ON_BOARD_LED, 0);
 
-        printf("%d, %d, %d\n", hotspot_location.row, hotspot_location.column, count_frames);
+        printf("%d, %d, %d\n", hotspot_location.row, hotspot_location.column, ++count_frames);
     }
 }
 

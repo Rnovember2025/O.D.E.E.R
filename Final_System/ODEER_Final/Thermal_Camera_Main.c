@@ -1,7 +1,6 @@
 #include "Thermal_Camera_Main.h"
 
-void thermal_camera_main(void)
-{
+void thermal_camera_main(void) {
     sleep_ms(2000);
 
     Start_SPI();
@@ -9,27 +8,25 @@ void thermal_camera_main(void)
     Start_I2C();
 
     uint8_t status;
-    uint32_t millis = 0;
-    uint32_t last_millis = 0;
+    uint8_t boot_time = 0;
 
     gpio_put(ON_BOARD_LED, 1);
     Reset_Camera();
-    //wait for booting up bit to be set
-    while(true) {
+    
+    while(true) { //wait for booting up bit to be set
         status = I2C_Read(STATUS);
-        if (status & BOOTING_UP) {break;}
+        if ((status & BOOTING_UP) || (boot_time++ > 10)) {break;}
         sleep_ms(50);
     }
-    //wait for booting up bit to be cleared
-    while(true) {
+    
+    while(true) { //wait for booting up bit to be cleared
         status = I2C_Read(STATUS);
         if (!(status & BOOTING_UP)) {break;}
         sleep_ms(50);
     }
     gpio_put(ON_BOARD_LED, 0);
 
-    Enable_Median_Filter();
-    Set_Temporal_Filter(0xFFFF);
+    Set_Temporal_Filter(0x00FF);
     Enable_Temporal_Filter();
     Set_Frame_Rate_Divider(1);
 

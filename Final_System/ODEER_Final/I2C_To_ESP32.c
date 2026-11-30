@@ -17,6 +17,7 @@ uint8_t Write_ESP32(Coordinate *coords) {
     // i2c_write_blocking(ESP_32_I2C, ESP_32_ADDRESS, coord_1, 1, false);
     // i2c_write_blocking(ESP_32_I2C, ESP_32_ADDRESS, coord_2, 1, false);
 
-    uint8_t buffer[2] = {coords->row, coords->column};
-    return i2c_write_timeout_us(ESP_32_I2C, ESP_32_ADDRESS, buffer, 2, false, 500);
+    uint8_t buffer[4] = {coords->row >> 8,    coords->row & 0x00FF, 
+                         coords->column >> 8, coords->column & 0x00FF};
+    return i2c_write_timeout_us(ESP_32_I2C, ESP_32_ADDRESS, buffer, 4, false, 500);
 }
