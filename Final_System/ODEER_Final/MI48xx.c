@@ -12,9 +12,9 @@ void Start_SPI(void) {
     gpio_set_function(PIN_MOSI, GPIO_FUNC_SPI);
     
     // Chip select is active-low, initialise it to a driven-high state
-    gpio_init(PIN_CS_2);
-    gpio_set_dir(PIN_CS_2, GPIO_OUT);
-    gpio_put(PIN_CS_2, 1);
+    gpio_init(PIN_CS);
+    gpio_set_dir(PIN_CS, GPIO_OUT);
+    gpio_put(PIN_CS, 1);
 
     //The MI48xx uses 16 bit words and Mode 0.
     spi_set_format(SPI_PORT, 16, SPI_CPOL_0, SPI_CPHA_0, SPI_MSB_FIRST);
@@ -55,9 +55,9 @@ void SPI_Read(uint8_t include_header, uint16_t frame[]) {
     //The include_header parameter is a boolean that indicates whether to include the 16-bit header in the data read.
     uint16_t length = include_header ? 5040 : 4960;
 
-    gpio_put(PIN_CS_2, 0);
+    gpio_put(PIN_CS, 0);
     spi_read16_blocking(SPI_PORT, REP_TX_DATA, frame, length);
-    gpio_put(PIN_CS_2, 1);
+    gpio_put(PIN_CS, 1);
 }
 
 void I2C_Write(uint8_t register_addr, uint8_t data) {

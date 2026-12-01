@@ -8,5 +8,6 @@
 
 void setup_I2C_0(void);
 uint8_t Write_ESP32(Coordinate *coords); //Returns number of bytes written, or PICO_ERROR_GENERIC if failed.
+uint8_t Read_ESP32(Coordinate *coords);
 
 #endif

@@ -10,7 +10,6 @@
 #define SPI_SPEED 12500000 //12.5 MHz
 #define PIN_MISO 4
 #define PIN_CS   5
-#define PIN_CS_2 15
 #define PIN_SCK  2
 #define PIN_MOSI 3
 #define REP_TX_DATA 0x0000

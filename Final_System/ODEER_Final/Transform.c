@@ -18,26 +18,76 @@ void Transform_Linear_Algebra(Coordinate *hotspot_location, Transform_Data *tdat
                                tdata->y2a;
 }
 
-void GetTransform(Transform_Data *tdata) {
-    //Stop other core
+void Get_Transform(Transform_Data *tdata) {
+    Coordinate hotspot_location;
+    uint8_t point_index = 0;
+    uint8_t debounce = 1;
+    uint8_t released = 0;
 
-    //get first point
-    float x1a = 0;
-    float y1a = 0;
-    float x1i = 0;
-    float y1i = 0;
+    float x1a;
+    float y1a;
+    float x1i;
+    float y1i;
+    float x2a;
+    float y2a;
+    float x2i;
+    float y2i;
+    float x3a;
+    float y3a;
+    float x3i;
+    float y3i;
 
-    //get second point
-    float x2a = 0;
-    float y2a = 0;
-    float x2i = 0;
-    float y2i = 0;
+    for (;;) {
+        uint32_t frame_ptr = multicore_fifo_pop_blocking();
+        uint16_t *frame = (uint16_t *)(uintptr_t)frame_ptr;
+        __dmb();
 
-    //get third point
-    float x3a = 0;
-    float y3a = 0;
-    float x3i = 0;
-    float y3i = 0;
+        debounce = (debounce << 1) | gpio_get(CALIBRATE_PIN);
+        if (debounce == 0xFF) {
+            released = 1;
+            gpio_put(ON_BOARD_LED, 0);
+        }
+        
+        if ((debounce == 0) && (released == 1)) {
+            gpio_put(ON_BOARD_LED, 1);
+            released = 0;
+            Coordinate angles;
+            Read_ESP32(&angles);
+            switch (point_index) {
+            case 0: //get first point
+                printf("First Point Aquired\n");
+                x1a = angles.row;
+                y1a = angles.column;
+                x1i = hotspot_location.row;
+                y1i = hotspot_location.column;
+                break;
+            case 1: //get second point
+                printf("Second Point Aquired\n");
+                x2a = angles.row;
+                y2a = angles.column;
+                x2i = hotspot_location.row;
+                y2i = hotspot_location.column;
+                break;
+            case 2: //get third point
+                printf("Third Point Aquired\n");
+                x3a = angles.row;
+                y3a = angles.column;
+                x3i = hotspot_location.row;
+                y3i = hotspot_location.column;
+                break;
+            default:
+                break;
+            }
+            point_index = point_index < 3 ? point_index+1 : point_index;
+        }
+
+        if ((point_index > 2) && (released == 1)) {break;}
+
+        if (!Detect_Hotspot_Average(frame, &hotspot_location)) {
+            hotspot_location.row = 0;
+            hotspot_location.column = 0;
+        }
+    }
 
     float x1amx2a = x1a-x2a;
     float x3amx2a = x3a-x2a;
@@ -61,6 +111,10 @@ void GetTransform(Transform_Data *tdata) {
     tdata->y2a = y2a;
     tdata->x2i = x2i;
     tdata->y2i = y2i;
+}
 
-    //enable other core.
+void Setup_Capture_GPIO(void) {
+    gpio_init(CALIBRATE_PIN);
+    gpio_set_dir(CALIBRATE_PIN, GPIO_IN);
+    gpio_pull_up(CALIBRATE_PIN);
 }

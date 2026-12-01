@@ -11,13 +11,15 @@ void setup_I2C_0(void) {
 }
 
 uint8_t Write_ESP32(Coordinate *coords) {
-    // uint8_t coord_1[] = {coords->row};
-    // uint8_t coord_2[] = {coords->column};
+    uint8_t buffer[4] = {(uint8_t)(coords->row >> 8),    (uint8_t)(coords->row & 0x00FF), 
+                         (uint8_t)(coords->column >> 8), (uint8_t)(coords->column & 0x00FF)};
+    return i2c_write_timeout_us(ESP_32_I2C, ESP_32_ADDRESS, buffer, 4, false, 1000);
+}
 
-    // i2c_write_blocking(ESP_32_I2C, ESP_32_ADDRESS, coord_1, 1, false);
-    // i2c_write_blocking(ESP_32_I2C, ESP_32_ADDRESS, coord_2, 1, false);
-
-    uint8_t buffer[4] = {coords->row >> 8,    coords->row & 0x00FF, 
-                         coords->column >> 8, coords->column & 0x00FF};
-    return i2c_write_timeout_us(ESP_32_I2C, ESP_32_ADDRESS, buffer, 4, false, 500);
+uint8_t Read_ESP32(Coordinate *coords) {
+    uint8_t buffer[4] = {0};
+    uint8_t val = i2c_read_timeout_us(ESP_32_I2C, ESP_32_ADDRESS, buffer, 4, false, 1000);
+    coords->row = buffer[0] << 8 | buffer[1];
+    coords->column = buffer[2] << 8 | buffer[3];
+    return val;
 }

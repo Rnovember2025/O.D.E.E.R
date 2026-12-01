@@ -1,6 +1,6 @@
 #ifndef HotspotDetection_h
 #define HotspotDetection_h
-#define TARGET_K 3050
+#define TARGET_K 3000
 
 #include <stdint.h> 
 #include <stdio.h>

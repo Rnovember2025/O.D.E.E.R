@@ -10,12 +10,14 @@
 int main() {
     stdio_init_all();
     setup_I2C_0();
+    Setup_Capture_GPIO();
 
     multicore_launch_core1(thermal_camera_main);
 
     Coordinate hotspot_location;
     hotspot_location.row = 0;
     hotspot_location.column = 0;
+    Transform_Data tdata;
 
     uint16_t count_frames = 0;
 
@@ -23,6 +25,10 @@ int main() {
         uint32_t frame_ptr = multicore_fifo_pop_blocking();
         uint16_t *frame = (uint16_t *)(uintptr_t)frame_ptr;
         __dmb();
+
+        if (gpio_get(CALIBRATE_PIN) == 0) {
+            Get_Transform(&tdata);
+        }
 
         gpio_put(ON_BOARD_LED, 1);
         if (Detect_Hotspot_Average(frame, &hotspot_location)) {
@@ -34,13 +40,3 @@ int main() {
         printf("%d, %d, %d\n", hotspot_location.row, hotspot_location.column, ++count_frames);
     }
 }
-
-// //print the whole frame to the console
-// for (int i = 0; i < 62; i++) {
-//     for (int j = 0; j < 80; j++) {
-//         uint16_t temp = frame[i*80 + j];
-//         printf("%d ", temp);
-//     }
-//     printf("\n");
-// }
-// printf("\n\n");
