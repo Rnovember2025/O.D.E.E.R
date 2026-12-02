@@ -36,6 +36,6 @@ int main() {
         }
         gpio_put(ON_BOARD_LED, 0);
 
-        printf("%d, %d, %d\n", hotspot_location.row, hotspot_location.column, ++count_frames);
+        //printf("%d, %d, %d\n", hotspot_location.row, hotspot_location.column, ++count_frames);
     }
 }
