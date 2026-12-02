@@ -55,21 +55,18 @@ void Get_Transform(Transform_Data *tdata) {
             Read_ESP32(&angles);
             switch (point_index) {
             case 0: //get first point
-                printf("First Point Aquired\n");
                 x1a = angles.row;
                 y1a = angles.column;
                 x1i = hotspot_location.row;
                 y1i = hotspot_location.column;
                 break;
             case 1: //get second point
-                printf("Second Point Aquired\n");
                 x2a = angles.row;
                 y2a = angles.column;
                 x2i = hotspot_location.row;
                 y2i = hotspot_location.column;
                 break;
             case 2: //get third point
-                printf("Third Point Aquired\n");
                 x3a = angles.row;
                 y3a = angles.column;
                 x3i = hotspot_location.row;

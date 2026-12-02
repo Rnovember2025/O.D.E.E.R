@@ -14,17 +14,14 @@ int main() {
 
     multicore_launch_core1(thermal_camera_main);
 
-    Coordinate hotspot_location;
-    hotspot_location.row = 0;
-    hotspot_location.column = 0;
+    Coordinate hotspot_location = {0};
     Transform_Data tdata;
 
     uint16_t count_frames = 0;
 
     while (true) {
         uint32_t frame_ptr = multicore_fifo_pop_blocking();
-        uint16_t *frame = (uint16_t *)(uintptr_t)frame_ptr;
-        __dmb();
+        uint16_t *frame = (uint16_t *)(uintptr_t)frame_ptr;  __dmb();
 
         if (gpio_get(CALIBRATE_PIN) == 0) {
             Get_Transform(&tdata);

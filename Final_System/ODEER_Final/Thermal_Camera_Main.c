@@ -38,7 +38,7 @@ void thermal_camera_main(void) {
 
     uint16_t *frame_ptr;
 
-    I2C_Write(FRAME_MODE, CONTINUOUS_STREAM | NO_HEADER); //Single frame mode for now, eventually will need to do continuous mode. (if it works).
+    I2C_Write(FRAME_MODE, CONTINUOUS_STREAM | NO_HEADER); 
 
     while (true) {
         //wait for the Data Ready GPIO pin READY_PIN to go high, indicating that the camera has finished capturing a frame
@@ -52,12 +52,11 @@ void thermal_camera_main(void) {
         }
 
         SPI_Read(false, frames[frame_number]);
-        frame_ptr = frames[frame_number];
-        __dmb();
+        frame_ptr = frames[frame_number];  __dmb();
 
         multicore_fifo_push_blocking((uint32_t)(uintptr_t)frame_ptr);
 
-        if (++frame_number >= 3) { //Cycles through the ten places to store frames. This hopefully makes it so that the main core doesn't use it at the same time.
+        if (++frame_number >= 3) { //Cycles through the three places to store frames. This hopefully makes it so that the main core doesn't use it at the same time.
             frame_number = 0;
         }
         

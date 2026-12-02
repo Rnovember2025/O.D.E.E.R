@@ -2,8 +2,7 @@
 #define HotspotDetection_h
 #define TARGET_K 3000
 
-#include <stdint.h> 
-#include <stdio.h>
+#include <stdint.h>
 
 typedef struct {
     uint16_t row;     
@@ -11,6 +10,6 @@ typedef struct {
 } Coordinate;
 
 //void Detect_Hotspot(uint16_t frame[], Coordinate *hotspot_location);
-uint8_t Detect_Hotspot_Average(uint16_t *frame_ptr, Coordinate *hotspot_location);
+uint8_t Detect_Hotspot_Average(uint16_t frame[], Coordinate *hotspot_location);
 
 #endif
