@@ -1,4 +1,4 @@
 !.vscode/*
 *.json
 build
-!/build/ODEER_FINAL.*
+!build/ODEER_FINAL.*
