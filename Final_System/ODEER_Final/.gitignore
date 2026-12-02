@@ -1,4 +1,8 @@
 !.vscode/*
 *.json
-build
-!build/ODEER_FINAL.*
+
+# Ignore everything inside the /build folder
+/build/*
+
+# Except the compiled output files
+!/build/ODEER_Final.*
