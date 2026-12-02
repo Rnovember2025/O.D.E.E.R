@@ -19,6 +19,8 @@ void Transform_Linear_Algebra(Coordinate *hotspot_location, Transform_Data *tdat
 }
 
 void Get_Transform(Transform_Data *tdata) {
+    uint8_t torque_off[] = {0xFF, 0xFF, 0xFF, 0xFF};
+    i2c_write_timeout_us(ESP_32_I2C, ESP_32_ADDRESS, torque_off, 4, false, 1000);
     Coordinate hotspot_location;
     uint8_t point_index = 0;
     uint8_t debounce = 1;
@@ -54,6 +56,7 @@ void Get_Transform(Transform_Data *tdata) {
             released = 0;
             Coordinate angles;
             Read_ESP32(&angles);
+            printf("Angle1: %d, Angle2: %d\n", angles.row, angles.column);
             switch (point_index) {
             case 0: //get first point
                 x1a = angles.row;
@@ -109,6 +112,8 @@ void Get_Transform(Transform_Data *tdata) {
     tdata->y2a = y2a;
     tdata->x2i = x2i;
     tdata->y2i = y2i;
+    uint8_t torque_on[] = {0xFA, 0xFF, 0xFF, 0xFF};
+    i2c_write_timeout_us(ESP_32_I2C, ESP_32_ADDRESS, torque_on, 4, false, 1000);
 }
 
 void Setup_Capture_GPIO(void) {
