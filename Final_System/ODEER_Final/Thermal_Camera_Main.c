@@ -35,8 +35,8 @@ void thermal_camera_main(void) {
     static uint16_t frames[3][4960];
 
     uint8_t frame_number = 0;
-
     uint16_t *frame_ptr;
+    uint8_t include_header = INCLUDE_HEADER ? 1 : 0;
 
     I2C_Write(FRAME_MODE, CONTINUOUS_STREAM | NO_HEADER); 
 

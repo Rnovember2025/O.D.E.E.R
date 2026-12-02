@@ -6,6 +6,7 @@
 #include "I2C_To_ESP32.h"
 #include "Transform.h"
 #include "hardware/sync.h"
+#include "ImportantDefines.h"
 
 int main() {
     stdio_init_all();
@@ -18,6 +19,7 @@ int main() {
     Transform_Data tdata;
 
     uint16_t count_frames = 0;
+    uint8_t include_header = INCLUDE_HEADER ? 1 : 0;
 
     while (true) {
         uint32_t frame_ptr = multicore_fifo_pop_blocking();

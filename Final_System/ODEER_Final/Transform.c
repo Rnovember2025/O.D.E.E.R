@@ -23,6 +23,7 @@ void Get_Transform(Transform_Data *tdata) {
     uint8_t point_index = 0;
     uint8_t debounce = 1;
     uint8_t released = 0;
+    uint8_t include_header = INCLUDE_HEADER ? 1 : 0;
 
     float x1a;
     float y1a;

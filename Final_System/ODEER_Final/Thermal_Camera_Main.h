@@ -5,6 +5,7 @@
 #include "pico/time.h"
 #include "pico/multicore.h"
 #include "hardware/sync.h"
+#include "ImportantDefines.h"
 
 void thermal_camera_main(void);
 

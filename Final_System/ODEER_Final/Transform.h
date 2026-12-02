@@ -8,6 +8,7 @@
 #include "pico/multicore.h"
 #include "hardware/sync.h"
 #include "I2C_To_ESP32.h"
+#include "ImportantDefines.h"
 
 #define start1 0  //Used for shifting the servo angles to a different range.
 #define start2 0  //Right now the transform operates from servo angle 0.

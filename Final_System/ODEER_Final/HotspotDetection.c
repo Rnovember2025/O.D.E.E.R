@@ -11,6 +11,7 @@ uint8_t Detect_Hotspot_Average(uint16_t frame[], Coordinate *hotspot_location) {
     uint32_t total_weight = 0;
     uint32_t xbar = 0;
     uint32_t ybar = 0;
+    uint8_t include_header = INCLUDE_HEADER ? 1 : 0;
 
     for (int i = 0; i < 62; i++) { //Loop through all image rows
         for (int j = 0; j < 80; j++) { //Loop through all image columns.
