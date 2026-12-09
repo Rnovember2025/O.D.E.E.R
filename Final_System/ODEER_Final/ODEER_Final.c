@@ -32,7 +32,7 @@ int main() {
         gpio_put(ON_BOARD_LED, 1);
         if (Detect_Hotspot_Average(frame, &hotspot_location)) {
             Transform(&hotspot_location);
-            Write_ESP32(&hotspot_location);
+            printf("%d\n", Write_ESP32(&hotspot_location));
         }
         gpio_put(ON_BOARD_LED, 0);
 

@@ -11,8 +11,8 @@
 #include "ImportantDefines.h"
 #include "stdio.h"
 
-#define start1 0  //Used for shifting the servo angles to a different range.
-#define start2 0  //Right now the transform operates from servo angle 0.
+#define start1 200  //Used for shifting the servo angles to a different range.
+#define start2 300  //Right now the transform operates from servo angle 0.
 
 #define CALIBRATE_PIN 15
 
@@ -31,5 +31,8 @@ void Transform(Coordinate *hotspot_location);
 void Transform_Linear_Algebra(Coordinate *hotspot_location, Transform_Data *tdata);
 void Get_Transform(Transform_Data *tdata);
 void Setup_Capture_GPIO(void);
+float Servo_Angle_To_Real_Angle(float angle);
+float Real_Angle_To_Servo_Angle(float angle);
+
 
 #endif

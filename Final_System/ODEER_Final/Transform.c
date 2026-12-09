@@ -18,6 +18,14 @@ void Transform_Linear_Algebra(Coordinate *hotspot_location, Transform_Data *tdat
                                tdata->y2a;
 }
 
+float Servo_Angle_To_Real_Angle(float angle) {
+    return (3.141592f/180.0f)*(300.0f/1023.0f)*angle;
+}
+
+float Real_Angle_To_Servo_Angle(float angle) {
+    return (180.0f/3.141592f)*(1023.0f/300.0f)*angle;
+}
+
 void Get_Transform(Transform_Data *tdata) {
     uint8_t torque_off[] = {0xFF, 0xFF, 0xFF, 0xFF};
     i2c_write_timeout_us(ESP_32_I2C, ESP_32_ADDRESS, torque_off, 4, false, 1000);
